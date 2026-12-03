@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}DriveHub | Premium Motors{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}"><script defer src="{{ url_for('static',filename='js/main.js') }}"></script></head>
+<body><header class="navbar"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">D</span> DRIVEHUB<span class="brand-sub">MOTORS</span></a>
+<button class="menu-toggle" aria-label="Toggle menu">☰</button><nav class="nav-links"><a href="{{ url_for('cars') }}">Inventory</a>
+{% if session.get('user_id') %}<a href="{{ url_for('my_activity') }}">My Activity</a>{% if session.get('role') in ['admin','staff'] %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('manage_drives') }}">Test Drives</a>{% endif %}<span class="nav-user">Hi, {{ session.get('name','').split(' ')[0] }}</span><a class="btn btn-outline btn-small" href="{{ url_for('logout') }}">Sign out</a>
+{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="btn btn-primary btn-small" href="{{ url_for('register') }}">Create account</a>{% endif %}</nav></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main><footer><div class="footer-inner"><a class="brand footer-brand" href="{{ url_for('home') }}">DRIVEHUB <span class="brand-sub">MOTORS</span></a><p>Confidence in every mile. &copy; {{ current_year }} DriveHub Motors.</p><span>Designed for the road ahead.</span></div></footer></body></html>
