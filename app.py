@@ -1,5 +1,6 @@
 
 import os
+import certifi
 from datetime import datetime, date
 from functools import wraps
 from flask import (
@@ -21,17 +22,25 @@ app.secret_key = os.getenv(
 # DATABASE CONNECTION
 
 
+
+# TIDB CLOUD DATABASE CONNECTION
+
 def get_db():
     return mysql.connector.connect(
         host="gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
         port=4000,
         user="3px5sx8gkE8BAu6.root",
-        password=os.getenv("DB_PASSWORD"),
+        password=os.environ["DB_PASSWORD"],
         database="drivehub_db",
+
+        # SSL certificate verification
+        ssl_ca=certifi.where(),
         ssl_verify_cert=True,
         ssl_verify_identity=True,
-        connection_timeout=15
+
+        connection_timeout=20
     )
+
 
 
 
