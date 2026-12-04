@@ -19,14 +19,20 @@ app.secret_key = os.getenv(
 
 
 # DATABASE CONNECTION
+
+
 def get_db():
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        port=int(os.getenv("DB_PORT", "3306")),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", ""),
-        database=os.getenv("DB_NAME", "drivehub_db")
+        host="gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
+        port=4000,
+        user="3px5sx8gkE8BAu6.root",
+        password=os.getenv("DB_PASSWORD"),
+        database="drivehub_db",
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
+        connection_timeout=15
     )
+
 
 
 # DATABASE QUERY FUNCTION
